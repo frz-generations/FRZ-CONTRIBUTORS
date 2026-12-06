@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04050c">
+<title>Contribute — FRZ Project 2K30</title>
+<meta name="description" content="Welcome to the contributor page. Be a part of the FRZ Project 2K30: submit your app and source code to the non-profit plan building 30+ free platforms by 2030.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04050c; --bg2:#0a0c18; --card:#0d1020; --line:#1b2038; --line2:#2a3152;
+  --text:#e9ecf8; --muted:#8e95b3; --dim:#5d6485;
+  --a:#5eead4; --b:#8b7bff; --ok:#4ade80; --err:#ff6b81;
+  --grad:linear-gradient(120deg,var(--a),var(--b));
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(139,123,255,.16),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(94,234,212,.10),transparent 60%);
+  background-repeat:no-repeat}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:6px}
+
+/* top strip + nav */
+.strip{border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;padding:8px 12px;letter-spacing:.02em}
+.strip span{margin:0 10px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(4,5,12,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.04em}
+.brand i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#04050c;font-style:normal;font-weight:700}
+.brand small{color:var(--muted);font-weight:500}
+.navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.pill{border:1px solid var(--line2);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;transition:.2s}
+.pill:hover{border-color:var(--a);color:var(--a)}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:84px 0 56px;display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--a);border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.06);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.hero h1{font-size:clamp(40px,6.4vw,74px);font-weight:700}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:22px 0 30px;color:var(--muted);font-size:18px;max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15px;border:1px solid var(--line2);transition:.2s;cursor:pointer;background:transparent;color:var(--text);font-family:inherit}
+.btn.primary{background:var(--grad);color:#04050c;border:0}
+.btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost:hover{border-color:var(--a)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.status{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.status .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.status .on{color:var(--ok);font-weight:600}
+.status .on:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok)}
+.count{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.count div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.count strong{display:block;font:700 30px 'Space Grotesk';color:var(--text)}
+.count span{font-size:12px;color:var(--muted)}
+.status p{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:52px}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:64px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.how em{font:600 13px 'Space Grotesk';color:var(--a);font-style:normal}
+.how h3{font-size:20px;margin:8px 0 6px}
+.how p{color:var(--muted);font-size:14.5px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+
+/* form */
+.formhead{margin-bottom:26px}
+.formhead h2{font-size:clamp(30px,4.4vw,46px)}
+.formhead p{color:var(--muted);margin-top:10px}
+form{display:grid;gap:18px;padding-bottom:70px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:26px;min-width:0}
+legend{float:left;width:100%;margin-bottom:18px;display:flex;align-items:center;gap:12px;font:600 21px 'Space Grotesk'}
+legend span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(139,123,255,.14);color:var(--b);font-size:13px}
+legend+*{clear:both}
+.rules{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.rules li{display:flex;gap:12px;font-size:14.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rules li:before{content:"✓";color:var(--a);font-weight:700;flex:none}
+.rules b{color:var(--text);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-bottom:6px}
+label.f em{color:var(--err);font-style:normal}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;transition:.2s}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px rgba(94,234,212,.14)}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;border:1px solid var(--line2);background:var(--bg2);border-radius:99px;padding:9px 18px;font-size:14.5px;font-weight:500;color:var(--muted);transition:.2s;user-select:none}
+.chips label:hover{border-color:var(--b);color:var(--text)}
+.chips input:checked+label{background:rgba(139,123,255,.16);border-color:var(--b);color:var(--text)}
+.chips input:focus-visible+label{outline:2px solid var(--a);outline-offset:2px}
+#otherWrap{display:none;margin-top:14px}
+#otherWrap.show{display:block}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--a);width:16px;height:16px;flex:none}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+
+/* upload */
+.drop{border:1.5px dashed var(--line2);border-radius:14px;background:var(--bg2);padding:34px 20px;text-align:center;cursor:pointer;transition:.2s;display:block}
+.drop:hover,.drop.over{border-color:var(--a);background:rgba(94,234,212,.05)}
+.drop strong{display:block;font:600 18px 'Space Grotesk';margin-bottom:4px}
+.drop span{font-size:13.5px;color:var(--muted)}
+.drop input{display:none}
+#files{list-style:none;display:grid;gap:10px;margin-top:16px}
+#files li{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ext{width:40px;height:40px;border-radius:10px;background:rgba(94,234,212,.1);color:var(--a);display:grid;place-items:center;font:600 11px 'Space Grotesk';text-transform:uppercase;overflow:hidden}
+.fname{font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsize{font-size:12px;color:var(--dim)}
+#files input{width:150px;padding:7px 10px;font-size:13px;border-radius:9px}
+.rm{background:none;border:1px solid var(--line2);color:var(--muted);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1}
+.rm:hover{color:var(--err);border-color:var(--err)}
+.fst{font-size:12px;margin-top:2px}
+.fst.ok{color:var(--ok)}.fst.bad{color:var(--err)}
+@media(max-width:640px){#files li{grid-template-columns:auto 1fr auto}#files input{grid-column:1/-1;width:100%}}
+
+/* submit */
+.bar{height:8px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:none;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+#msg{margin-top:14px;font-size:14.5px;min-height:22px}
+#msg.err{color:var(--err)}#msg.info{color:var(--muted)}
+.done{display:none;text-align:center;padding:44px 22px;background:var(--card);border:1px solid rgba(74,222,128,.35);border-radius:var(--r);margin-bottom:70px}
+.done.show{display:block}
+.done h2{font-size:32px;margin-bottom:10px}
+.done p{color:var(--muted);max-width:520px;margin:0 auto 20px}
+.done code{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:3px 10px;color:var(--a);font-size:15px}
+
+/* notice + footer */
+.notice{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(120deg,rgba(94,234,212,.05),rgba(139,123,255,.07));margin-bottom:60px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.notice h3{font-size:20px;margin-bottom:4px}.notice p{color:var(--muted);font-size:14.5px;max-width:640px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:13.5px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px}
+footer .links a:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="strip"><span>All platforms free</span><span>No ads · No trackers</span><span>Non-profit initiative</span><span>Initiated 18.07.2025</span><span>Target 2030</span></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i>F</i>FRZ<small>PROJECT 2K30</small></a>
+    <div class="navlinks">
+      <a href="https://frzproject2k30.netlify.app/#about">About</a>
+      <a href="https://frzproject2k30.netlify.app/#vision">Vision</a>
+      <a href="https://frzproject2k30.netlify.app/#policies">Policies</a>
+      <a href="https://frzproject2k30.netlify.app/#platforms">Platforms</a>
+      <a href="#form">Contribute</a>
+    </div>
+    <a class="pill" href="https://frz.netlify.app" target="_blank" rel="noopener">FRZ Generations ↗</a>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><b></b>Contributor page · Open to every builder</div>
+      <h1>Welcome to the <span class="grad">contributor page.</span></h1>
+      <p class="lead" style="font-size:22px;color:var(--text);margin-bottom:10px;font-family:'Space Grotesk'">Be a part of the FRZ Project 2K30.</p>
+      <p class="lead" style="margin-top:0">Built an app, a game, a tool or an OS idea? Send it to us. Project 2K30 is a five-year, non-profit plan to ship 30+ free platforms by 2030, and your work can be one of them.</p>
+      <div class="btns">
+        <a class="btn primary" href="#form">Start contributing →</a>
+        <a class="btn ghost" href="https://frzproject2k30.netlify.app" target="_blank" rel="noopener">About the project ↗</a>
+      </div>
+    </div>
+    <aside class="status" aria-label="Project status">
+      <div class="row"><span>Project status</span><span class="on">Online</span></div>
+      <div class="count">
+        <div><strong id="dDays">0</strong><span>days to 2030</span></div>
+        <div><strong>30+</strong><span>platforms planned</span></div>
+        <div><strong>₹0</strong><span>cost to users</span></div>
+        <div><strong>5 yrs</strong><span>2025 → 2030</span></div>
+      </div>
+      <p>Until 31 December 2030 · Non-profit · Free for life</p>
+    </aside>
+  </section>
+
+  <section class="how" aria-label="How it works">
+    <div><em>Step 1</em><h3>Tell us about you</h3><p>Your name, how to reach you, and what your app is.</p></div>
+    <div><em>Step 2</em><h3>Upload your source</h3><p>Zip, folder files, docs. We detect and label each file type.</p></div>
+    <div><em>Step 3</em><h3>We review it</h3><p>The team reads every submission and contacts you on the details you give.</p></div>
+  </section>
+
+  <section id="form">
+    <div class="formhead">
+      <h2>Submit your contribution</h2>
+      <p>Fields marked <span style="color:var(--err)">*</span> are required. Add an email, a phone number, or both.</p>
+    </div>
+
+    <form id="cf" novalidate autocomplete="on">
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend><span>1</span>Contributor and app</legend>
+        <div class="grid">
+          <div>
+            <label class="f" for="name">Contributor name <em>*</em></label>
+            <input type="text" id="name" maxlength="80" placeholder="Your full name" autocomplete="name" required>
+          </div>
+          <div>
+            <label class="f" for="app">App name <em>*</em></label>
+            <input type="text" id="app" maxlength="80" placeholder="What is your app called?" required>
+          </div>
+          <div class="full">
+            <label class="f" id="typeLbl">Type <em>*</em></label>
+            <div class="chips" role="radiogroup" aria-labelledby="typeLbl">
+              <input type="radio" name="type" id="t1" value="Education"><label for="t1">Education</label>
+              <input type="radio" name="type" id="t2" value="Profession"><label for="t2">Profession</label>
+              <input type="radio" name="type" id="t3" value="Games"><label for="t3">Games</label>
+              <input type="radio" name="type" id="t4" value="OS"><label for="t4">OS</label>
+              <input type="radio" name="type" id="t5" value="Other"><label for="t5">Other</label>
+            </div>
+            <div id="otherWrap">
+              <label class="f" for="other">Other: type your own <em>*</em></label>
+              <input type="text" id="other" maxlength="60" placeholder="e.g. Health, Finance, Productivity">
+            </div>
+          </div>
+          <div class="full">
+            <label class="f" for="desc">What does your app do?</label>
+            <textarea id="desc" maxlength="2000" placeholder="A short description: who it is for, main features, tech used."></textarea>
+          </div>
+          <div class="full">
+            <label class="f" for="link">Live link or repository (optional)</label>
+            <input type="url" id="link" maxlength="300" placeholder="https://">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span>Contact details</legend>
+        <div class="grid">
+          <div>
+            <label class="f" for="email">Email</label>
+            <input type="email" id="email" maxlength="120" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div>
+            <label class="f" for="phone">Phone number</label>
+            <input type="tel" id="phone" maxlength="25" placeholder="+91 98765 43210" autocomplete="tel">
+          </div>
+          <div class="full">
+            <label class="check"><input type="checkbox" id="wa"> <span>This phone number is on WhatsApp</span></label>
+            <p class="hint">Include your country code. We only use these details to talk about your contribution.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span>Upload source code</legend>
+        <label class="drop" id="drop" for="fileIn">
+          <strong>Drop files here or click to choose</strong>
+          <span>Up to 10 files · 25 MB each · zip your project folder for best results</span>
+          <input type="file" id="fileIn" multiple>
+        </label>
+        <ul id="files"></ul>
+        <p class="hint">Each file gets a label from its type (a .zip is labelled ZIP). You can edit the label.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span>Contribution rules</legend>
+        <ul class="rules">
+          <li><span><b>It must be your own app or site.</b> Vibe-coded and AI-assisted work is welcome here.</span></li>
+          <li><span><b>No paid or premium version.</b> FRZ platforms are free for life, with no paywall and no subscription.</span></li>
+          <li><span><b>If a paid version exists, give us the free one.</b> The free version must have plenty of usage and no limits.</span></li>
+          <li><span><b>Respect user privacy at all costs.</b> No hidden tracking, no selling or leaking user data.</span></li>
+        </ul>
+        <label class="check"><input type="checkbox" id="agree"> <span>I confirm that this app or site is my own work (vibe-coded is fine), that it has no paid or premium version, that any free version I submit has plenty of usage with no limits, and that it respects its users' privacy. I understand FRZ Project 2K30 is a non-profit that keeps its platforms free for everyone.</span></label>
+        <div class="bar" id="bar"><i id="barFill"></i></div>
+        <p id="msg" role="status" aria-live="polite"></p>
+        <div class="btns" style="margin-top:12px"><button class="btn primary" id="go" type="submit">Submit contribution</button></div>
+      </fieldset>
+    </form>
+
+    <div class="done" id="done" role="status">
+      <h2>Thank you, contributor.</h2>
+      <p>Your app and files reached the FRZ team. Keep your reference ID handy: <code id="refId">FRZ-000000</code></p>
+      <button class="btn ghost" id="again" type="button">Submit another app</button>
+    </div>
+  </section>
+
+  <div class="notice">
+    <div><h3>Asked to pay in our name? Don't.</h3><p>FRZ apps and FRZ Care never charge money. Contributing is free and nobody will ask you to pay. Report anyone who does through FRZ Care.</p></div>
+    <a class="btn ghost" href="https://frzcare.netlify.app" target="_blank" rel="noopener">Report via FRZ Care ↗</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://frz.netlify.app">FRZ Generations</a><a href="https://frzedu.netlify.app">FRZ Edu</a><a href="https://frzgames.netlify.app">FRZ Games</a><a href="https://frzcare.netlify.app">FRZ Care</a><a href="https://frzos.netlify.app">FRZ OS</a><a href="https://frzproject2k30.netlify.app/newsletter">Newsletter</a><a href="https://www.instagram.com/frz.generations/">Instagram</a><a href="https://farazcm.netlify.app">Faraz CM</a>
+    </div>
+    © 2025–2030 FRZ Project 2K30 · A non-profit initiative · Vazhayur, Kerala, India
+  </div>
+</footer>
+
+<script>
+/* ========= CONFIG: paste your deployed Apps Script Web app URL here ========= */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxVxG4E30oDzjZxTccdjgbzwQKWHp4eiiuAxBPxGtT95faW5osnu5pJEcXe371oINh4/exec";
+const MAX_FILES = 10, MAX_MB = 25;
+
+const $ = id => document.getElementById(id);
+let files = []; // {file, label, el}
+
+/* countdown to 31 Dec 2030 */
+$('dDays').textContent = Math.max(0, Math.ceil((new Date('2030-12-31T23:59:59') - new Date()) / 864e5)).toLocaleString('en-IN');
+
+/* type: "Other" reveals a text field */
+document.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => {
+  const o = $('t5').checked;
+  $('otherWrap').classList.toggle('show', o);
+  if (o) $('other').focus();
+}));
+
+/* ---- file type auto-detect ---- */
+const TYPES = {zip:'ZIP',rar:'RAR','7z':'7Z',tar:'TAR',gz:'GZ',html:'HTML',htm:'HTML',css:'CSS',js:'JavaScript',mjs:'JavaScript',ts:'TypeScript',jsx:'React JSX',tsx:'React TSX',json:'JSON',py:'Python',java:'Java',kt:'Kotlin',php:'PHP',cs:'C#',cpp:'C++',c:'C',h:'C Header',go:'Go',rs:'Rust',dart:'Dart',swift:'Swift',rb:'Ruby',sql:'SQL',md:'Markdown',txt:'Text',csv:'CSV',xml:'XML',yml:'YAML',yaml:'YAML',gs:'Apps Script',pdf:'PDF',doc:'Word',docx:'Word',ppt:'PowerPoint',pptx:'PowerPoint',xls:'Excel',xlsx:'Excel',apk:'Android APK',aab:'Android AAB',exe:'Windows EXE',iso:'ISO image',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Image',svg:'SVG',ico:'Icon',mp4:'Video',mp3:'Audio',ino:'Arduino',unity:'Unity',fig:'Figma'};
+function detect(name){
+  const m = /\.([a-z0-9]+)$/i.exec(name);
+  if(!m) return 'File';
+  const e = m[1].toLowerCase();
+  return TYPES[e] || (e.toUpperCase() + ' file');
+}
+const extOf = n => { const m=/\.([a-z0-9]+)$/i.exec(n); return m ? m[1].slice(0,4) : 'file'; };
+const fmt = b => b < 1048576 ? Math.max(1,Math.round(b/1024)) + ' KB' : (b/1048576).toFixed(1) + ' MB';
+
+/* ---- file picker / drop ---- */
+const drop = $('drop'), fileIn = $('fileIn');
+fileIn.addEventListener('change', () => { addFiles(fileIn.files); fileIn.value = ''; });
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+function addFiles(list){
+  for (const f of list){
+    if (files.length >= MAX_FILES){ setMsg('You can upload up to ' + MAX_FILES + ' files. Zip the rest together.', 'err'); break; }
+    if (f.size > MAX_MB*1048576){ setMsg(f.name + ' is over ' + MAX_MB + ' MB. Zip it or split it.', 'err'); continue; }
+    if (files.some(x => x.file.name === f.name && x.file.size === f.size)) continue;
+    const item = {file:f, label:detect(f.name)};
+    files.push(item); renderFile(item);
+  }
+}
+function renderFile(item){
+  const li = document.createElement('li');
+  const ext = document.createElement('div'); ext.className='ext'; ext.textContent = extOf(item.file.name);
+  const mid = document.createElement('div');
+  const nm = document.createElement('div'); nm.className='fname'; nm.textContent = item.file.name; nm.title = item.file.name;
+  const sz = document.createElement('div'); sz.className='fsize'; sz.textContent = fmt(item.file.size);
+  const st = document.createElement('div'); st.className='fst';
+  mid.append(nm, sz, st);
+  const lab = document.createElement('input'); lab.type='text'; lab.value = item.label; lab.maxLength = 40; lab.setAttribute('aria-label','Label for ' + item.file.name);
+  lab.addEventListener('input', () => item.label = lab.value.trim() || detect(item.file.name));
+  const rm = document.createElement('button'); rm.type='button'; rm.className='rm'; rm.textContent='×'; rm.setAttribute('aria-label','Remove ' + item.file.name);
+  rm.addEventListener('click', () => { files = files.filter(x => x !== item); li.remove(); });
+  li.append(ext, mid, lab, rm);
+  item.el = li; item.st = st; item.lab = lab; item.rm = rm;
+  $('files').appendChild(li);
+}
+
+/* ---- API ---- */
+async function api(payload){
+  const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Request failed');
+  return j;
+}
+const toB64 = f => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(',')[1] || '');
+  r.onerror = () => rej(new Error('Could not read ' + f.name));
+  r.readAsDataURL(f);
+});
+function setMsg(t, cls){ const m=$('msg'); m.textContent=t; m.className=cls||''; }
+function progress(p){ $('bar').style.display='block'; $('barFill').style.width = Math.min(100,p) + '%'; }
+
+/* ---- submit ---- */
+$('cf').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (ENDPOINT.startsWith('PASTE_')) return setMsg('Setup needed: add the Apps Script Web app URL in index.html (ENDPOINT).', 'err');
+
+  const type = (document.querySelector('input[name=type]:checked') || {}).value;
+  const typeValue = type === 'Other' ? $('other').value.trim() : type;
+  const name = $('name').value.trim(), app = $('app').value.trim();
+  const email = $('email').value.trim(), phone = $('phone').value.trim();
+
+  if (!name) return fail('Enter the contributor name.', 'name');
+  if (!app) return fail('Enter the app name.', 'app');
+  if (!type) return fail('Choose a type.');
+  if (type === 'Other' && !typeValue) return fail('Type your own category in the Other box.', 'other');
+  if (!email && !phone) return fail('Add an email or a phone number so we can reach you.', 'email');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('That email looks invalid.', 'email');
+  if (phone && !/^\+?[0-9 \-()]{7,20}$/.test(phone)) return fail('That phone number looks invalid. Use digits and your country code.', 'phone');
+  if (!files.length) return fail('Upload at least one file.');
+  if (!$('agree').checked) return fail('Please confirm the statement to continue.', 'agree');
+
+  $('go').disabled = true; files.forEach(f => { f.rm.disabled = true; f.lab.disabled = true; });
+  try {
+    setMsg('Creating your project folder…', 'info'); progress(4);
+    const init = await api({action:'init', hp:$('hp').value, name, app, type:typeValue, email, phone,
+      whatsapp: $('wa').checked && !!phone, description:$('desc').value.trim(), link:$('link').value.trim()});
+
+    const total = files.length;
+    for (let i = 0; i < total; i++){
+      const it = files[i];
+      setMsg('Uploading ' + (i+1) + ' of ' + total + ': ' + it.file.name, 'info');
+      it.st.textContent = 'Uploading…'; it.st.className = 'fst';
+      const data = await toB64(it.file);
+      let tries = 0;
+      for (;;){
+        try {
+          await api({action:'upload', token:init.token, fileName:it.file.name, mimeType:it.file.type, label:it.label, data});
+          break;
+        } catch (err) {
+          if (++tries >= 3) throw new Error(it.file.name + ': ' + err.message);
+          await new Promise(r => setTimeout(r, 1200 * tries));
+        }
+      }
+      it.st.textContent = 'Uploaded'; it.st.className = 'fst ok';
+      progress(8 + ((i+1) / total) * 84);
+    }
+
+    setMsg('Finishing up…', 'info'); progress(95);
+    const fin = await api({action:'finalize', token:init.token});
+    progress(100);
+    $('refId').textContent = fin.ref || init.ref;
+    $('cf').style.display = 'none'; $('done').classList.add('show');
+    $('done').scrollIntoView({behavior:'smooth', block:'center'});
+  } catch (err) {
+    setMsg('Upload failed: ' + err.message + '. Check your connection and press Submit again.', 'err');
+    $('go').disabled = false; files.forEach(f => { f.rm.disabled = false; f.lab.disabled = false; });
+  }
+});
+function fail(text, id){ setMsg(text, 'err'); if (id) $(id).focus(); return false; }
+
+$('again').addEventListener('click', () => {
+  $('cf').reset(); files = []; $('files').innerHTML = ''; $('otherWrap').classList.remove('show');
+  $('bar').style.display = 'none'; $('barFill').style.width = '0'; setMsg('');
+  $('go').disabled = false; $('done').classList.remove('show'); $('cf').style.display = '';
+  $('form').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
